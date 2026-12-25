@@ -9,6 +9,9 @@
 #3\\
 \descript{#4} \quad #5\fakeNewLine}
 \newcommand{\achievementHeading}[3]{\runsubsection{#1}\descript{ | #2}\hfill\location{#3}\fakeNewLine}
+% Certification: linked title with the link icon, year on the right, issuer below
+\newcommand{\certHeading}[4]{\runsubsection{\href{#4}{#1 \,\faExternalLink*}}\hfill\location{#2}\\
+\descript{#3}\fakeNewLine}
 
 % Lato-Black has no precomposed U+0101; build it from a + macron
 \newcommand{\amacron}{\accent"00AF a}

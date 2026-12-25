@@ -1,21 +1,40 @@
-\documentclass[]{styles/resume-openfont}
+\documentclass{resume} % Use the custom resume.cls style
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage[backend=bibtex, style=ieee, sorting=none]{biblatex}
+\addbibresource{references.bib}
 
-\usepackage{academicons}
-\usepackage{styles/cv-commands}
+\usepackage[left=0.35in,top=0.35in,right=0.35in,bottom=0.35in]{geometry} % Document margins
+\setlength{\parskip}{5pt} % Gap between entries
+\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
+\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
 
-\pagestyle{fancy}
-\resetHeaderAndFooter
+\definecolor{CarnegieMellonRed}{RGB}{196,18,48}
+
+\renewenvironment{rSection}[1]{
+\sectionskip
+\textcolor{CarnegieMellonRed}{\MakeUppercase{#1}}
+\sectionlineskip
+\hrule
+\begin{list}{}{
+\setlength{\leftmargin}{1.5em}
+}
+\item[]
+}{
+\end{list}
+}
+
+\input{sections/header} % Name and contact links
 
 \begin{document}
 
-\input{sections/header}
-\input{sections/profiles}
 \input{sections/education}
-\input{sections/experience}
-\input{sections/projects}
-\input{sections/publications}
-\input{sections/achievements}
-\input{sections/volunteering}
 \input{sections/skills}
+\input{sections/experience}
+\input{sections/publications}
+\input{sections/projects}
+\input{sections/achievements}
+\input{sections/certifications}
+\input{sections/volunteering}
 
 \end{document}
